@@ -1,0 +1,62 @@
+# Basics
+
+This project is an openzwave adapter for Mozilla's Project Link project, and is used within [foxbox](https://github.com/fxbox/foxbox/).
+
+The adapter uses the following projects under the hood:
+
+* [open-zwave](https://github.com/OpenZWave/open-zwave/) is an open-source and cross-platform library to control ZWave networks. We currently [forked it](https://github.com/fxbox/open-zwave) essentially for building issues on MacOS X but we proposed our changes upstream and plan to move back to upstream.
+* [openzwave-rust](https://github.com/fxbox/openzwave-rust) is a quite straight adaptation of the open-zwave library in Rust. We tried to keep a very close API.
+* [openzwave-stateful-rust](https://github.com/fxbox/openzwave-stateful-rust) aims to be more rusty and give more features. It especially keeps a list of all nodes and values, and notifications are sent using Rust channels.
+
+A companion project is [openzwave-rust-example](https://github.com/fxbox/openzwave-rust-example): that project uses the same underlying libraries and it is even sometimes necessary to do some actions that foxbox and the adapter itself can't do yet.
+
+# Access a device
+
+Depending on your device, and depending on your system, there are different cases. Some devices will need a driver before the system gives access to it.
+
+On Linux and MacOS X, the device will show up in `/dev`. On Linux it will usually be prefixed by `tty` (eg: `ttyUSB0` or `ttyACM0`) while on MacOS X it will usually be prefixed by `cu.` (eg: `cu.SLAB_USBtoUART` or `cu.usbmodemXXXX`). We [autorecognize some of them](https://github.com/fxbox/openzwave-stateful-rust/blob/master/src/lib.rs#L22-L29) but we know this is not exhaustive and plan to make it better.
+
+So far we tested the code with Aeotec Z-Stick S2, Aeotech Z-Stick Gen5 and UZB Static Controller.
+
+## What to do if nothing seems to work
+
+The best tool we have to diagnostic if there is an issue is [openzwave-rust-example](https://github.com/fxbox/openzwave-rust-example). So please clone and `cargo run` the project. If you get anything (especially logs about nodes and values) then you're likely good. Otherwise, please follow along.
+
+### Check the log
+
+While running, the underlying library will write a log in `config/OZW_Log.txt`. You'll find valuable information there.
+
+### Is it the right device ?
+
+Check the device as said earlier. If the device you have does not seem to be in the auto-detected list, you can pass the device path to the openzwave-rust-example binary, for example: `cargo run -- /dev/ttyUSB1`.
+
+### Do I have the rights to open this device ?
+
+Usually a device belongs to a particular group. Your UNIX user needs to have the rights to read from this device and the easiest is to add the user to this group, and then logout and login again.
+
+# Pairing devices with controllers
+
+Some controllers have physical buttons to pair devices. This is good as long as you don't need a secure pairing. Read the documentation for your controller to know how to use it.
+
+If you need a secure pairing _or_ your controller doesn't have a physical button, you'll need to use the programmatic API through `openzwave-rust-example`. There we provide a `add-node` that will be useful:
+
+```
+add-node <home-id> [secure]
+```
+
+`secure` is optional. `home-id` is the hexadecimal ID for this network, you can display it if you type the `controllers` command.
+
+Once you typed this command you'll see notifications coming, saying that the controller is in waiting mode. You can now do the pairing from the device. When you do it you'll see new notifications coming in the console.
+
+Then you can quit the example program (if you use CTRL-D or the `q` command you'll save the network in a local file -- this won't be used by foxbox but will be used next time you run `openzwave-rust-example`).
+
+So far we tested the code with Fibaro Motion Sensor, Fibaro Door/Window Sensor and Vision Deadbolt Lock Door ZM1702.
+
+# secure, really ?
+
+We use a default security key for now. This is not secure but good enough for demo purposes. Of course this needs to be changed.
+
+# I want to contribute !
+
+Perfect, have a look at the issue lists on the various projects I mentioned above :)
+
