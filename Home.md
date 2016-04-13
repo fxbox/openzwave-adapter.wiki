@@ -10,11 +10,25 @@ The adapter uses the following projects under the hood:
 
 A companion project is [openzwave-rust-example](https://github.com/fxbox/openzwave-rust-example): that project uses the same underlying libraries and it is even sometimes necessary to do some actions that foxbox and the adapter itself can't do yet.
 
-# Access a device
+# Configuration paths and deployment
 
-Depending on your device, and depending on your system, there are different cases. Some devices will need a driver before the system gives access to it.
+First, some terminology. When we initialize the openzwave library we pass 2 directory paths: one is the _system_ configuration paths, the other is the _user_ configuration paths. Basically the _system_ config path contains things that can not change but the _user_ config path contains things than will change.
 
-On Linux and MacOS X, the device will show up in `/dev`. On Linux it will usually be prefixed by `tty` (eg: `ttyUSB0` or `ttyACM0`) while on MacOS X it will usually be prefixed by `cu.` (eg: `cu.SLAB_USBtoUART` or `cu.usbmodemXXXX`). We [autorecognize some of them](https://github.com/fxbox/openzwave-stateful-rust/blob/master/src/lib.rs#L22-L29) but we know this is not exhaustive and plan to make it better.
+Usually the _system_ config path contains the devices information XML files, while the _user_ config path contains the saved network files.
+
+## Very good, but how are they configured in the adapter ?
+
+Very simple.
+
+For the _system_ path, we use whatever path the openzwave library is while compiling. This is good because as a developer this makes it very easy to use them without even thinking of it. But of course when you'll need to deploy the program this path will likely not exist. Then the best location is `/etc/openzwave` that is check by openzwave as a last resort. So you should copy there all the files that are in [the `config` subdirectory in open-zwave](https://github.com/OpenZWave/open-zwave/tree/master/config).
+
+For the _user_ path we use a subdirectory in the profile directory. On Linux this is in `~/.local/share/foxbox/openzwave`. You'll find there the Open-Zwave log and (when issue #20 is done) the current zwave network.
+
+# Access a controller
+
+Depending on your controller, and depending on your system, there are different cases. Some controllers will need a driver before the system gives access to it.
+
+On Linux and MacOS X, the controller will show up in `/dev`. On Linux it will usually be prefixed by `tty` (eg: `ttyUSB0` or `ttyACM0`) while on MacOS X it will usually be prefixed by `cu.` (eg: `cu.SLAB_USBtoUART` or `cu.usbmodemXXXX`). We [autorecognize some of them](https://github.com/fxbox/openzwave-stateful-rust/blob/master/src/lib.rs#L22-L29) but we know this is not exhaustive and plan to make it better.
 
 So far we tested the code with Aeotec Z-Stick S2, Aeotech Z-Stick Gen5 and UZB Static Controller.
 
@@ -26,11 +40,11 @@ The best tool we have to diagnostic if there is an issue is [openzwave-rust-exam
 
 While running, the underlying library will write a log in `config/OZW_Log.txt`. You'll find valuable information there.
 
-### Is it the right device ?
+### Is it the right device file ?
 
 Check the device as said earlier. If the device you have does not seem to be in the auto-detected list, you can pass the device path to the openzwave-rust-example binary, for example: `cargo run -- /dev/ttyUSB1`.
 
-### Do I have the rights to open this device ?
+### Do I have the rights to open this device file ?
 
 Usually a device belongs to a particular group. Your UNIX user needs to have the rights to read from this device and the easiest is to add the user to this group, and then logout and login again.
 
