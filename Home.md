@@ -71,7 +71,7 @@ So far we tested the code with Fibaro Motion Sensor, Fibaro Door/Window Sensor a
 
 To know if foxbox discovered values you can access the URL [http://localhost:3000/api/v1/services](http://localhost:3000/api/v1/services). Note: I suggest to use the tool `jq` to prettify the output, eg: `curl http://localhost:3000/api/v1/services | jq .`.
 
-But sometimes all values are not discovered yet.
+But sometimes all values are not discovered yet. So if you see Services but not Getters or Setters, please look below. If you don't see some Openzwave Services at all, then you should look again at the explanations above.
 
 One problem is that we don't yet save network configuration in the adapter (that's [issue #20](https://github.com/fxbox/openzwave-adapter/issues/20)). That means that every time the foxbox starts it will need to discover the network. The problem is that some devices may sleep at that moment and so we don't get their values.
 
