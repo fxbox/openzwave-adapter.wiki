@@ -67,6 +67,18 @@ Then you can quit the example program (if you use CTRL-D or the `q` command you'
 
 So far we tested the code with Fibaro Motion Sensor, Fibaro Door/Window Sensor and Vision Deadbolt Lock Door ZM1702.
 
+# Troobleshooting getting values
+
+To know if foxbox discovered values you can access the URL http://localhost:3000/api/v1/services. Note: I suggest to use the tool `jq` to prettify the output, eg: `curl http://localhost:3000/api/v1/services | jq .`.
+
+But sometimes all values are not discovered yet.
+
+One problem is that we don't yet save network configuration in the adapter (that's issue #20). That means that every time the foxbox starts it will need to discover the network. The problem is that some devices may sleep at that moment and so we don't get their values.
+
+There are 2 solutions to this:
+1. Wake up the device. On some Motion Sensor devices you can try to quickly press 3 times their button, then pressing once, and possibly do these steps twice. You'll need to do this each time the foxbox starts up.
+2. Copy the config files from `openzwave-rust-example/config/*` to the openzwave subdirectory in the profile directory. You'll need to update them from openzwave-rust-example everytime the network changes, and then copy them over. Note that openzwave would still know if the network changes, but it would take longer than having a uptodate saved network.
+
 # secure, really ?
 
 We use a default security key for now. This is not secure but good enough for demo purposes. Of course this needs to be changed.
