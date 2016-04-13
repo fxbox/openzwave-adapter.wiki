@@ -44,7 +44,8 @@ If you need a secure pairing _or_ your controller doesn't have a physical button
 add-node <home-id> [secure]
 ```
 
-`secure` is optional. `home-id` is the hexadecimal ID for this network, you can display it if you type the `controllers` command.
+`home-id` is the hexadecimal ID for this network, you can display it if you type the `controllers` command.
+`secure` is an optional flag.
 
 Once you typed this command you'll see notifications coming, saying that the controller is in waiting mode. You can now do the pairing from the device. When you do it you'll see new notifications coming in the console.
 
