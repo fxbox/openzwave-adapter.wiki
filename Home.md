@@ -77,7 +77,7 @@ One problem is that we don't yet save network configuration in the adapter (that
 
 There are 2 solutions to this:
 
-1. Wake up the device. On some Motion Sensor devices you can try to quickly press 3 times their button, then pressing once, and possibly do these steps twice. You'll need to do this each time the foxbox starts up.
+1. Wake up the device. On some Motion Sensor devices you can try to quickly press 3 times their button (this wakes up the device), then pressing it once some seconds later (this sends it back to sleep, so allow some time before this), and possibly do these steps twice. You'll need to do this each time the foxbox starts up.
 2. Copy the config files from `openzwave-rust-example/config/*` to the openzwave subdirectory in the profile directory. You'll need to update them from openzwave-rust-example everytime the network changes, and then copy them over. Note that openzwave would still know if the network changes, but it would take longer than having a uptodate saved network.
 
 # secure, really ?
