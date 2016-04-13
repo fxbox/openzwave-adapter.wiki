@@ -22,7 +22,7 @@ Very simple.
 
 For the _system_ path, we use whatever path the openzwave library is while compiling. This is good because as a developer this makes it very easy to use them without even thinking of it. But of course when you'll need to deploy the program this path will likely not exist. Then the best location is `/etc/openzwave` that is check by openzwave as a last resort. So you should copy there all the files that are in [the `config` subdirectory in open-zwave](https://github.com/OpenZWave/open-zwave/tree/master/config).
 
-For the _user_ path we use a subdirectory in the profile directory. On Linux this is in `~/.local/share/foxbox/openzwave`. You'll find there the Open-Zwave log and (when issue #20 is done) the current zwave network.
+For the _user_ path we use a subdirectory in the profile directory. On Linux this is in `~/.local/share/foxbox/openzwave`. You'll find there the Open-Zwave log and (when [issue #20](https://github.com/fxbox/openzwave-adapter/issues/20) is done) the current zwave network.
 
 # Access a controller
 
@@ -69,13 +69,14 @@ So far we tested the code with Fibaro Motion Sensor, Fibaro Door/Window Sensor a
 
 # Troobleshooting getting values
 
-To know if foxbox discovered values you can access the URL http://localhost:3000/api/v1/services. Note: I suggest to use the tool `jq` to prettify the output, eg: `curl http://localhost:3000/api/v1/services | jq .`.
+To know if foxbox discovered values you can access the URL [http://localhost:3000/api/v1/services](http://localhost:3000/api/v1/services). Note: I suggest to use the tool `jq` to prettify the output, eg: `curl http://localhost:3000/api/v1/services | jq .`.
 
 But sometimes all values are not discovered yet.
 
-One problem is that we don't yet save network configuration in the adapter (that's issue #20). That means that every time the foxbox starts it will need to discover the network. The problem is that some devices may sleep at that moment and so we don't get their values.
+One problem is that we don't yet save network configuration in the adapter (that's [issue #20](https://github.com/fxbox/openzwave-adapter/issues/20)). That means that every time the foxbox starts it will need to discover the network. The problem is that some devices may sleep at that moment and so we don't get their values.
 
 There are 2 solutions to this:
+
 1. Wake up the device. On some Motion Sensor devices you can try to quickly press 3 times their button, then pressing once, and possibly do these steps twice. You'll need to do this each time the foxbox starts up.
 2. Copy the config files from `openzwave-rust-example/config/*` to the openzwave subdirectory in the profile directory. You'll need to update them from openzwave-rust-example everytime the network changes, and then copy them over. Note that openzwave would still know if the network changes, but it would take longer than having a uptodate saved network.
 
