@@ -20,15 +20,35 @@ Usually the _system_ config path contains the devices information XML files, whi
 
 Very simple.
 
-For the _system_ path, we use whatever path the openzwave library is while compiling. This is good because as a developer this makes it very easy to use them without even thinking of it. But of course when you'll need to deploy the program this path will likely not exist. Then the best location is `/etc/openzwave` that is check by openzwave as a last resort. So you should copy there all the files that are in [the `config` subdirectory in open-zwave](https://github.com/OpenZWave/open-zwave/tree/master/config).
+For the _system_ path, we use whatever path the openzwave library is while compiling. This is good because as a developer this makes it very easy to use them without even thinking of it. But of course when you'll need to deploy the program this path will likely not exist. Then the best location is `/etc/openzwave` that is checked by openzwave as a last resort. So you should copy there all the files that are in [the `config` subdirectory in open-zwave](https://github.com/OpenZWave/open-zwave/tree/master/config). Another possibility is to copy it to a `config` subdirectory of wherever you launch your application.
 
-For the _user_ path we use a subdirectory in the profile directory. On Linux this is in `~/.local/share/foxbox/openzwave`. You'll find there the Open-Zwave log and (when [issue #20](https://github.com/fxbox/openzwave-adapter/issues/20) is done) the current zwave network.
+For the _user_ path we use a subdirectory in the profile directory. On Linux this is in `~/.local/share/foxbox/openzwave`. You'll find there the Open-Zwave log and the current zwave network.
 
 # Access a controller
 
 Depending on your controller, and depending on your system, there are different cases. Some controllers will need a driver before the system gives access to it.
 
-On Linux and MacOS X, the controller will show up in `/dev`. On Linux it will usually be prefixed by `tty` (eg: `ttyUSB0` or `ttyACM0`) while on MacOS X it will usually be prefixed by `cu.` (eg: `cu.SLAB_USBtoUART` or `cu.usbmodemXXXX`). We [autorecognize some of them](https://github.com/fxbox/openzwave-stateful-rust/blob/master/src/lib.rs#L22-L29) but we know this is not exhaustive and plan to make it better.
+On Linux and MacOS X, the controller will show up in `/dev`. On Linux it will usually be prefixed by `tty` (eg: `ttyUSB0` or `ttyACM0`) while on MacOS X it will usually be prefixed by `cu.` (eg: `cu.SLAB_USBtoUART` or `cu.usbmodemXXXX`). We [autorecognize some of them](https://github.com/fxbox/openzwave-stateful-rust/blob/master/src/lib.rs#L22-L29) but we know this is not exhaustive so you can either provide as a command line option:
+
+```
+cargo run -- --disable-tls --config 'openzwave;device;/dev/ttyACM0'
+```
+
+or as an entry to `foxbox.conf`:
+
+```json
+{
+  "foxbox": {
+    ...
+  },
+  "philips_hue": {
+    ...
+  },
+  "openzwave": {
+    "device": "/dev/ttyACM0"
+  }
+}
+```
 
 So far we tested the code with Aeotec Z-Stick S2, Aeotech Z-Stick Gen5 and UZB Static Controller.
 
@@ -47,6 +67,8 @@ Check the device as said earlier. If the device you have does not seem to be in 
 ### Do I have the rights to open this device file ?
 
 Usually a device belongs to a particular group. Your UNIX user needs to have the rights to read from this device and the easiest is to add the user to this group, and then logout and login again.
+
+Foxbox will display an error in the log if the autodetected or provided device file is not readable.
 
 # Pairing devices with controllers
 
