@@ -36,7 +36,7 @@ cargo run -- --disable-tls --config 'openzwave;device;/dev/ttyACM0'
 
 or as an entry to `foxbox.conf`:
 
-```json
+```js
 {
   "foxbox": {
     ...
