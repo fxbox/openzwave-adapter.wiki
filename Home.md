@@ -50,7 +50,10 @@ or as an entry to `foxbox.conf`:
 }
 ```
 
-So far we tested the code with Aeotec Z-Stick S2, Aeotech Z-Stick Gen5 and UZB Static Controller.
+So far we tested the code with the following controllers:
+* Aeotec Z-Stick S2
+* Aeotech Z-Stick Gen5
+* UZB Static Controller.
 
 ## What to do if nothing seems to work
 
@@ -87,7 +90,14 @@ Once you typed this command you'll see notifications coming, saying that the con
 
 Then you can quit the example program (if you use CTRL-D or the `q` command you'll save the network in a local file -- this won't be used by foxbox but will be used next time you run `openzwave-rust-example`).
 
-So far we tested the code with Fibaro Motion Sensor, Fibaro Door/Window Sensor and Vision Deadbolt Lock Door ZM1702.
+So far we tested the code with the following devices:
+* Fibaro Motion Sensor
+* Fibaro Door/Window Sensor
+* Vision Deadbolt Lock Door ZM1702
+* Kwikset 910 SmartCode Deadbolt
+* Schlage Connect Touchscreen Deadbolt
+* Leviton Vizia RF+ Zwave Plug-in Appliance Module
+* Everspring Zwave Miniature Door/Window Sensor
 
 # Troobleshooting getting values
 
