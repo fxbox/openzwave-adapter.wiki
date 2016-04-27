@@ -91,7 +91,7 @@ Once you typed this command you'll see notifications coming, saying that the con
 Then you can quit the example program (if you use CTRL-D or the `q` command you'll save the network in a local file -- this won't be used by foxbox but will be used next time you run `openzwave-rust-example`).
 
 So far we tested the code with the following devices:
-* Fibaro Motion Sensor
+* Fibaro Motion Sensor [Manual](http://www.fibaro.com/manuals/en/Motion-Sensor/Motion-Sensor_EN_5.3.14.pdf) - Note: If you're not seeing any node information from the sensor, then you can wake it up by pushing the button (by the battery) 3 times. The LED will turn Blue for about a minute and the node information should be transferred to the host.
 * Fibaro Door/Window Sensor
 * Vision Deadbolt Lock Door ZM1702
 * Kwikset 910 SmartCode Deadbolt
@@ -99,7 +99,7 @@ So far we tested the code with the following devices:
 * Leviton Vizia RF+ Zwave Plug-in Appliance Module
 * Everspring Zwave Miniature Door/Window Sensor
 
-# Troobleshooting getting values
+# Troubleshooting getting values
 
 To know if foxbox discovered values you can access the URL [http://localhost:3000/api/v1/services](http://localhost:3000/api/v1/services). Note: I suggest to use the tool `jq` to prettify the output, eg: `curl http://localhost:3000/api/v1/services | jq .`.
 
